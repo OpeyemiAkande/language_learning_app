@@ -4,7 +4,7 @@ import {useDeepLinking} from "@/hooks/useDeepLinking";
 import AuthProvider from "@/providers/AuthProvider";
 import {DefaultTheme, ThemeProvider} from "@react-navigation/native";
 import {useFonts} from "expo-font";
-import {router, Stack, useSegements} from "expo-router";
+import {router, Stack, useSegments} from "expo-router";
 import {StatusBar} from "expo-status-bar";
 import React, {useEffect} from "react";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
@@ -18,7 +18,7 @@ export const unstable_settings = {
 
 function RootLayoutNav() {
   const {session, loading, profile} = useAuth();
-  const segments = useSegements();
+  const segments = useSegments();
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf")
   });
