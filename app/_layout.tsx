@@ -7,11 +7,17 @@ import {useFonts} from "expo-font";
 import {router, Stack, useSegments} from "expo-router";
 import {StatusBar} from "expo-status-bar";
 import React, {useEffect} from "react";
-import {ActivityIndicator, StyleSheet, View} from "react-native";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  useColorScheme,
+  View
+} from "react-native";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 import "react-native-reanimated";
 import {Toaster} from "sonner-native";
-
+import {Colors} from "@/constants/theme";
+export {useColorScheme} from "react-native";
 export const unstable_settings = {
   anchor: "(tabs)"
 };
@@ -22,6 +28,21 @@ function RootLayoutNav() {
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf")
   });
+
+  const colorScheme = useColorScheme();
+
+  const AppTheme = {
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      background: Colors[colorScheme ?? "light"].background,
+      card: Colors[colorScheme ?? "light"].background,
+      primary: Colors.primaryAccentColor,
+      text: Colors[colorScheme ?? "light"].text,
+      border: Colors.borderColor
+    },
+    dark: colorScheme === "dark"
+  };
 
   useDeepLinking();
 
@@ -39,7 +60,7 @@ function RootLayoutNav() {
 
   if (!loaded || loading) {
     return (
-      <View style={styles.container}>
+      <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="white" />
       </View>
     );
@@ -47,7 +68,7 @@ function RootLayoutNav() {
 
   if (!session) {
     return (
-      <ThemeProvider value={DefaultTheme}>
+      <ThemeProvider value={AppTheme}>
         <GestureHandlerRootView style={styles.container}>
           <IntroScreen />
           <Toaster />

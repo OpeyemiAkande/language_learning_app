@@ -41,6 +41,7 @@ export default function EmailAuth({
         toast.success("Check your email for the login link");
       }
     } catch (err) {
+      console.log(process.env.EXPO_PUBLIC_SUPABASE_KEY);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
